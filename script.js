@@ -87,6 +87,11 @@ function closePlayer() {
 }
 
 function renderCollage() {
+const img = document.createElement('img');
+img.src = item.img;
+img.alt = item.titulo;
+img.style.objectPosition = item.pos || '50% 15%';
+card.appendChild(img);
     recuerdos.slice(0, 12).forEach((item, index) => {
         const [row, col] = posicionesGrid[index];
 
@@ -101,6 +106,10 @@ function renderCollage() {
         card.appendChild(img);
 
         card.addEventListener('click', () => openPlayer(item));
+
+modalImg.src = item.img;
+modalImg.alt = item.titulo;
+modalImg.style.objectPosition = item.pos || '50% 12%';
         grid.appendChild(card);
     });
 }
